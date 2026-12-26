@@ -1,17 +1,3 @@
--- =====================================================================
--- File:    05_system_design.sql
--- Owner:   Vuon Sethar Tykun (e20230389), Role 1 Setup and concept
--- Team:    B05 Bookshop stock
--- Concept: Caching (cache-aside pattern)
--- Needs:   01_schema_seed.sql already run.
--- Run in:  MySQL Workbench, connected as root.
--- Result:  a cache table for book lookups. The first lookup is a MISS,
---          the same lookup again is a HIT. A price change shows why the
---          entry must be refreshed.
--- NOTE:    This is a SQL simulation of a cache. A real cache would be a
---          separate service such as Redis, and here a table plays that role.
--- =====================================================================
-
 USE bookshop;
 
 -- ---------- Cache table ----------
