@@ -1,12 +1,3 @@
--- =====================================================================
--- File:   01_schema_seed.sql
--- Owner:  Vuon Sethar Tykun (e20230389), Role 1 Setup and concept
--- Team:   B05 Bookshop stock
--- Run in: MySQL Workbench (MySQL 8.x). Run the whole script once.
--- Result: schema bookshop with 4 InnoDB tables and synthetic data.
---         About 2,000 rows in the main reporting table (stock).
--- =====================================================================
-
 DROP SCHEMA IF EXISTS bookshop;
 CREATE SCHEMA bookshop CHARACTER SET utf8mb4;
 USE bookshop;
