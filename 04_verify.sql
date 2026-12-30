@@ -6,8 +6,13 @@
 -- Run in: MySQL Workbench, connected as root. Run the whole script.
 -- =====================================================================
 
--- 1: row counts (every row should say MATCH)
+SHOW TABLES FROM recovery_db;
+SELECT * FROM recovery_db.sales;
 
+SHOW VARIABLES LIKE 'log_bin';
+SHOW BINARY LOGS;
+
+-- 1: row counts (every row should say MATCH)
 SELECT t.*, IF(source_rows = restored_rows, 'MATCH', 'DIFFERENT') AS result
 FROM (
   SELECT 'suppliers' AS table_name,
