@@ -1,12 +1,3 @@
--- =====================================================================
--- File:   01_schema_seed.sql
--- Owner:  Vuon Sethar Tykun (e20230389), Role 1 Setup and concept
--- Team:   B05 Bookshop stock
--- Run in: MySQL Workbench (MySQL 8.x). Run the whole script once.
--- Result: schema bookshop with 4 InnoDB tables and synthetic data.
---         About 2,000 rows in the main reporting table (stock).
--- =====================================================================
-
 DROP SCHEMA IF EXISTS bookshop;
 CREATE SCHEMA bookshop CHARACTER SET utf8mb4;
 USE bookshop;
@@ -59,16 +50,16 @@ INSERT INTO suppliers (supplier_id, name) VALUES
 -- ---------- Seed: books ----------
 -- Three known books used in the report and the workflow demo.
 INSERT INTO books (book_id, title, price, supplier_id) VALUES
-  (101, 'Database Systems', 45.00, 1),
-  (102, 'Intro to SQL',     22.50, 1),
-  (103, 'Data Modeling',    38.00, 2);
+  (1, 'Database Systems', 45.00, 1),
+  (2, 'Intro to SQL',     22.50, 1),
+  (3, 'Data Modeling',    38.00, 2);
 
--- Synthetic books 104 to 400 (297 books).
+-- Synthetic books 4 to 300 (297 books).
 INSERT INTO books (book_id, title, price, supplier_id)
 WITH RECURSIVE n AS (
-  SELECT 104 AS id
+  SELECT 4 AS id
   UNION ALL
-  SELECT id + 1 FROM n WHERE id < 400
+  SELECT id + 1 FROM n WHERE id < 300
 )
 SELECT id,
        CONCAT('Book Title ', id),
@@ -79,13 +70,13 @@ FROM n;
 -- ---------- Seed: stock ----------
 -- Known rows first, so the report examples match.
 INSERT INTO stock (stock_id, book_id, quantity) VALUES
-  (1, 101, 10),
-  (2, 101, 5),
-  (3, 102, 8);
+  (1, 1, 10),
+  (2, 1, 5),
+  (3, 2, 8);
 
 -- Synthetic stock rows 4 to 2000.
--- Each row belongs to one of the books 103 to 400, so books 101 and 102
--- keep exactly the stock rows above (101 has 15 copies, 102 has 8).
+-- Each row belongs to one of the books 3 to 300, so books 1 and 2
+-- keep exactly the stock rows above (book 1 has 15 copies, book 2 has 8).
 -- Quantity is between 1 and 50.
 INSERT INTO stock (stock_id, book_id, quantity)
 WITH RECURSIVE n AS (
@@ -94,7 +85,7 @@ WITH RECURSIVE n AS (
   SELECT id + 1 FROM n WHERE id < 2000
 )
 SELECT id,
-       103 + MOD(id * 13, 298),
+       3 + MOD(id * 13, 298),
        1 + MOD(id * 17, 50)
 FROM n;
 
@@ -108,6 +99,6 @@ SELECT s.name AS supplier, b.title, b.price, SUM(st.quantity) AS total_stock
 FROM suppliers s
 JOIN books b  ON b.supplier_id = s.supplier_id
 JOIN stock st ON st.book_id = b.book_id
-WHERE b.book_id IN (101, 102, 103)
+WHERE b.book_id IN (1, 2, 3)
 GROUP BY s.name, b.title, b.price
 ORDER BY b.title;
